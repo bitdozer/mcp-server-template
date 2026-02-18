@@ -142,7 +142,7 @@ jobs:
 
 - [Vitest Documentation](https://vitest.dev/)
 - [Execa Documentation](https://github.com/sindresorhus/execa)
-- [MCP Protocol Specification](https://spec.modelcontextprotocol.io/)
+- [MCP Protocol Specification](https://modelcontextprotocol.io/)
 - [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)
 
 ## License

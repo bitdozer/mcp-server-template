@@ -1,6 +1,6 @@
 # MCP Server Template
 
-A minimal [Model Context Protocol](https://spec.modelcontextprotocol.io/) (MCP) server template written in TypeScript.
+A minimal [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server template written in TypeScript.
 
 Use this as a starting point for building your own MCP server. It ships with a single `hello_world` demonstration tool and a fully working integration-test harness.
 
@@ -171,7 +171,7 @@ build/                   # Compiled output (git-ignored)
 ## Resources
 
 - [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)
-- [MCP Specification](https://spec.modelcontextprotocol.io/)
+- [MCP Specification](https://modelcontextprotocol.io/)
 - [Zod Documentation](https://zod.dev/)
 
 ## License
