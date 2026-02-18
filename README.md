@@ -98,14 +98,19 @@ The server communicates over `stdio` using the MCP JSON-RPC protocol.
 
 ### GitHub Copilot Chat (VS Code)
 
-Add to your VS Code settings (`.vscode/settings.json`):
+Add to your VS Code settings (`.vscode/mcp.json`):
 
 ```json
 {
-  "github.copilot.chat.mcp.servers": {
-    "my-server": {
+  "servers": {
+    "hello_world": {
       "command": "node",
-      "args": ["/absolute/path/to/build/server.js"]
+      "args": [
+        "absolute/path/to/build/server.js"
+      ],
+      "env": {
+        "NODE_ENV": "production"
+      }
     }
   }
 }
@@ -113,10 +118,11 @@ Add to your VS Code settings (`.vscode/settings.json`):
 
 ### Cline Extension
 
+Add to cline_mcp_settings.json as a STDIO transport local server:
 ```json
 {
-  "cline.mcpServers": {
-    "my-server": {
+  "mcpServers": {
+    "hello_world": {
       "command": "node",
       "args": ["/absolute/path/to/build/server.js"]
     }
@@ -124,20 +130,28 @@ Add to your VS Code settings (`.vscode/settings.json`):
 }
 ```
 
-### Claude Desktop App
+### Claude Code
 
-`%APPDATA%/Claude/claude_desktop_config.json` (Windows) or  
-`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS):
+```PowerShell
+# Project Scope (run in project folder, recommended)
+claude mcp add --transport stdio hello_world "node.exe /absolute/path/to/build/server.js"
+# or
+# User Scope (always available, always consumes context)
+claude mcp add --transport stdio --scope user hello_world "node.exe /absolute/path/to/build/server.js"
+```
 
+Manual in .claude.json
 ```json
-{
   "mcpServers": {
-    "my-server": {
-      "command": "node",
-      "args": ["/absolute/path/to/build/server.js"]
+    "hello_world": {
+      "type": "stdio",
+      "command": "node.exe",
+      "args": [
+        "absolute\\path\\to\\build\\server.js"
+      ],
+      "env": {}
     }
   }
-}
 ```
 
 Restart the client after making configuration changes.
