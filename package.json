@@ -1,0 +1,36 @@
+{
+  "name": "mcp-server-template",
+  "version": "1.0.0",
+  "description": "A minimal Model Context Protocol (MCP) server template with a hello_world demonstration tool",
+  "type": "module",
+  "bin": {
+    "mcp-server-template": "./build/server.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"import('fs').then(fs => fs.chmodSync('build/server.js', '755'))\"",
+    "dev": "tsc && node build/server.js",
+    "watch": "tsc --watch",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "test:integration": "npm run build && vitest run tests/integration",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "template"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.3",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@vitest/coverage-v8": "^4.0.18",
+    "execa": "^9.6.1",
+    "typescript": "^5.7.3",
+    "vitest": "^4.0.18"
+  }
+}
