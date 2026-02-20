@@ -99,7 +99,7 @@ describe('MCP Server Template Integration Tests', () => {
     });
 
     expect(result).toHaveProperty('isError', true);
-    expect(result.content[0].text).toContain('Unknown tool');
+    expect(result.content[0].text).toMatch(/not found/i);
 
     console.log('✓ Error handling verified');
   });
